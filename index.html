@@ -278,11 +278,71 @@ textarea{resize:vertical;min-height:210px;line-height:1.5}
 .md-v{font:800 46px var(--fd);text-align:right}.md-v sup{font-size:.45em;vertical-align:top;color:#f1b84b}.md-v em{font-style:normal;font-size:.5em;color:#8fc4ff;font-weight:700}
 .md-x{display:flex;gap:18px;justify-content:flex-end;font:800 26px var(--fd)}.md-x small{font:700 18px var(--fd);color:#8fc4ff;margin-right:6px}
 .mc-ft .sp2{margin-left:24px;height:100%;display:flex;align-items:center}.mc-ft .sp2 img{max-height:70%;max-width:200px}
+.st{grid-template-rows:70px 1fr 176px 52px}
+.st>*{position:relative;z-index:1}.st>.st-glow{position:absolute;inset:0;z-index:0;pointer-events:none}
+.st-main{display:grid;grid-template-columns:1fr 800px 1fr;align-items:center;min-height:0}
+.st-tm{display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}.st-tm .lg{filter:drop-shadow(0 22px 34px rgba(0,0,0,.55))}
+.st-tm b{font:800 56px/1.04 var(--fd);letter-spacing:.04em;text-transform:uppercase;max-width:520px}
+.st-mid{text-align:center}.st-vs{font:900 84px/1 var(--fd);color:#f1b84b;letter-spacing:.1em}
+.st-lbl{margin-top:8px;font:700 32px var(--fd);letter-spacing:.32em;color:#d7e3db}
+.st-cd{display:flex;justify-content:center;gap:16px;margin-top:20px}.st-cd.go .st-b b{color:#4fc98a}
+.st-b{width:176px;padding:20px 0 14px;border-radius:24px;background:rgba(10,16,13,.78);border:1px solid var(--ov-line);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.st-b b{display:block;font:800 118px/1 var(--fd);font-variant-numeric:tabular-nums}.st-b small{display:block;margin-top:6px;font:700 20px var(--fd);letter-spacing:.2em;color:var(--ov-muted)}
+.st-when{margin-top:26px;font:800 38px var(--fd);letter-spacing:.04em}.st-ov{margin-top:8px;font:700 24px var(--fd);letter-spacing:.2em;color:var(--ov-muted)}
+.st-toss{display:flex;align-items:center;gap:28px;border-radius:26px;padding:0 40px;background:linear-gradient(in oklab 90deg,color-mix(in srgb,var(--ca) 45%,#0b0f0d),color-mix(in srgb,var(--cb) 45%,#0b0f0d));border:1px solid var(--ov-line);overflow:hidden}
+.st-tl{display:block;font:800 22px var(--fd);letter-spacing:.3em;color:#f1b84b;margin-bottom:6px}
+.st-tt{flex:1;min-width:0;text-align:center}.st-tt b{display:block;font:800 46px/1.05 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.03em}.st-tt span{display:block;margin-top:8px;font:700 26px var(--fd);letter-spacing:.1em;color:#cfdcd4;text-transform:uppercase}.st-tt.wait b{color:#d7e3db}
+.st.live .st-main{grid-template-columns:1fr 840px 1fr}
+.st-sc{font:800 190px/.92 var(--fd);margin-top:8px}.st-sc i{font-style:normal;opacity:.6;margin:0 6px}
+.st-ov2{font:700 46px var(--fd);margin-top:6px}.st-ov2 em{font-style:normal;color:var(--ov-muted)}
+.st-ln{margin-top:14px}.st-vs.brk{font-size:64px;color:#f1b84b;line-height:1.05;padding:0 10px}.mc-ft .tag.brk{background:#c98a14}.mc-live.break{background:#c98a14;border:0}
+.st-res{margin-top:14px;font:800 62px/1.08 var(--fd);text-transform:uppercase;letter-spacing:.03em}
+.st-fin{display:flex;justify-content:center;gap:40px;margin-top:22px;font:700 38px var(--fd)}.st-fin em{font-style:normal;color:var(--ov-muted)}
+.st.live .st-tm{justify-content:flex-start;height:590px}.st-tm .mc-pill{margin-top:0}
+.st.live .st-toss{gap:0;padding:0;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:stretch;overflow:hidden}
+.st.live .st-toss .st-tt{grid-column:1/-1;align-self:center}
+.st-bc{padding:20px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0;border-right:1px solid var(--ov-line)}.st-bc:last-child{border:0}
+.st-bc.cc{background:rgba(0,0,0,.18)}
+.st-bc .chips{font-size:30px;gap:9px;flex-wrap:nowrap}
+.st-pl{display:flex;flex-direction:column;gap:6px;font:700 30px var(--fd)}.st-pl b{text-transform:uppercase;letter-spacing:.02em}.st-pl em{font-style:normal;color:#8fc4ff}
+@media (prefers-reduced-motion:no-preference){.st-tm.swl{animation:st-swl .9s cubic-bezier(.2,.8,.2,1) both}.st-tm.swr{animation:st-swr .9s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes st-swl{from{transform:translateX(90px) scale(.82);opacity:0}to{transform:none;opacity:1}}
+@keyframes st-swr{from{transform:translateX(-90px) scale(.82);opacity:0}to{transform:none;opacity:1}}
+.tbl{width:100%;border-collapse:collapse;font:600 15px var(--fb)}.tbl th,.tbl td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}.tbl th{font:700 12px var(--fb);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.tbl .l{text-align:left}.tbl tr.qual td:first-child{box-shadow:inset 3px 0 var(--good)}.tdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.mc.tb{grid-template-rows:70px 1fr 52px}.mc.fo{grid-template-rows:70px 1fr 52px}
+.tb-sp{justify-self:end;height:60px;display:flex;align-items:center}.tb-sp img{max-height:100%;max-width:240px}
+.tb-card{border-radius:26px;background:rgba(10,16,13,.74);border:1px solid var(--ov-line);padding:14px 26px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.tb-h,.tb-r{display:grid;grid-template-columns:70px 76px 1fr repeat(5,104px) 130px 170px;align-items:center}
+.tb-h{height:52px;font:700 24px var(--fd);letter-spacing:.14em;color:var(--ov-muted);border-bottom:2px solid var(--ov-line)}.tb-h>*,.tb-r>span{text-align:center}.tb-h b{text-align:left;font:inherit}
+.tb-r{border-bottom:1px solid var(--ov-line);font:700 38px var(--fd);position:relative}.tb-r b{font:800 42px var(--fd);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:14px}
+.tb-r::before{content:"";position:absolute;left:-26px;top:10%;bottom:10%;width:7px;border-radius:0 6px 6px 0;background:var(--tc)}.tb-r.q::before{background:#4fc98a}
+.tb-r .po{color:var(--ov-muted)}.tb-r .pt{font:800 52px var(--fd);color:#f1b84b}.tb-r .nr{font-size:32px;color:#cfdcd4}
+.fo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0}.fo-col{border-radius:26px;background:rgba(10,16,13,.74);border:1px solid var(--ov-line);padding:18px 24px;display:flex;flex-direction:column;gap:12px;overflow:hidden;min-height:0}
+.fo-col h4{margin:0;font:800 28px var(--fd);letter-spacing:.24em;color:#f1b84b;text-transform:uppercase}
+.fo-m{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;gap:8px;flex:0 0 150px;min-height:0;border-radius:18px;background:rgba(255,255,255,.05);padding:8px 16px;position:relative}.fo-m.res{padding-bottom:30px}
+.fo-t{display:flex;align-items:center;gap:14px;min-width:0}.fo-t.r{flex-direction:row-reverse;text-align:right}.fo-t b{font:800 30px/1.05 var(--fd);text-transform:uppercase;letter-spacing:.02em}
+.fo-c{text-align:center;display:flex;flex-direction:column;align-items:center;font:700 22px var(--fd);color:var(--ov-muted);gap:2px}.fo-c em{font:900 34px var(--fd);font-style:normal;color:#f1b84b}.fo-c .tm2{color:#fff;font-size:28px}.fo-c .sc{font:800 36px var(--fd);color:#fff}
+.fo-m.res{grid-template-columns:1fr 270px 1fr}.fo-m.res .fo-t b{font-size:26px}
+.fo-m.res .fo-c{flex-direction:row;justify-content:center;gap:12px;margin-top:-14px}.fo-m.res .fo-c .sc{font-size:32px}.fo-m.res .fo-c em{font-size:28px}
+.fo-r{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 20px var(--fd);letter-spacing:.06em;color:#8fc4ff;text-transform:uppercase}
+.tc{gap:26px;padding:56px 52px}
+.tc-top{display:flex;align-items:center;gap:22px}.tc-top b{display:block;font:800 46px/1 var(--fd);letter-spacing:.04em;text-transform:uppercase}.tc-top span{display:block;margin-top:6px;font:700 28px var(--fd);letter-spacing:.3em;color:#f1b84b}.tc-sp{margin-left:auto;height:70px}.tc-sp img{max-height:100%;max-width:220px}
+.tc-card{flex:1;border-radius:26px;background:rgba(10,16,13,.76);border:1px solid var(--ov-line);padding:12px 22px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.tc-h,.tc-r{display:grid;grid-template-columns:52px 70px 1fr repeat(3,72px) 92px 128px;align-items:center}
+.tc-h{height:50px;font:700 22px var(--fd);letter-spacing:.14em;color:var(--ov-muted);border-bottom:2px solid var(--ov-line)}.tc-h>*,.tc-r>span{text-align:center}.tc-h b{text-align:left;font:inherit}
+.tc-r{border-bottom:1px solid var(--ov-line);font:700 32px var(--fd);position:relative}.tc-r b{font:800 29px var(--fd);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:12px}
+.tc-r::before{content:"";position:absolute;left:-22px;top:12%;bottom:12%;width:6px;border-radius:0 5px 5px 0;background:var(--tc)}.tc-r.q::before{background:#4fc98a}
+.tc-r .po{color:var(--ov-muted)}.tc-r .pt{font:800 40px var(--fd);color:#f1b84b}.tc-r .nr{font-size:26px;color:#cfdcd4}
+.ts{position:absolute;left:48px;right:48px;bottom:48px;height:130px;display:flex;border-radius:22px;overflow:hidden;background:rgba(10,16,13,.88);border:1px solid var(--ov-line);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.ts-l{flex:none;width:260px;padding:0 26px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#e0382c,#a82118)}.ts-l small{font:700 18px var(--fd);letter-spacing:.2em;text-transform:uppercase;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ts-l b{font:800 40px/1.05 var(--fd);letter-spacing:.05em;margin-top:4px}
+.ts-g{flex:1;display:grid;min-width:0}.ts-c{display:flex;align-items:center;gap:12px;padding:0 14px;border-left:1px solid var(--ov-line);position:relative;min-width:0}
+.ts-c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--tc)}.ts-c.q::after{background:#4fc98a}
+.ts-c .po{font:800 26px var(--fd);color:var(--ov-muted)}.ts-n{min-width:0;flex:1}.ts-n b{display:block;font:800 32px/1 var(--fd);letter-spacing:.03em}.ts-n small{display:block;font:600 18px var(--fd);color:var(--ov-muted);white-space:nowrap}.ts-c .pt{font:800 44px var(--fd);color:#f1b84b}
 @keyframes shine{0%,68%{background-position:160% 0}100%{background-position:-60% 0}}
 .stage.enter .bug{animation:in-left .8s cubic-bezier(.2,.8,.2,1) both}
 .stage.enter .low{animation:in-up .9s cubic-bezier(.2,.8,.2,1) both}
 .stage.enter .full,.stage.enter .stk{animation:in-soft .7s ease-out both}
-.stage.enter .mc>*{animation:in-soft .6s ease-out both}.stage.enter .mc>:nth-child(2){animation-delay:.08s}.stage.enter .mc>:nth-child(3){animation-delay:.16s}.stage.enter .mc>:nth-child(4){animation-delay:.24s}.stage.enter .mc>:nth-child(5){animation-delay:.32s}.stage.enter .mc>:nth-child(6){animation-delay:.4s}
+.stage.enter .tc-r{animation:in-soft .5s ease-out both}.stage.enter .ts{animation:in-up .7s cubic-bezier(.2,.8,.2,1) both}.stage.enter .tb-r{animation:in-soft .5s ease-out both}.stage.enter .fo-m{animation:in-soft .5s ease-out both}.stage.enter .mc>*:not(.st-glow){animation:in-soft .6s ease-out both}.stage.enter .st-tm .lg{animation:logo-in .9s cubic-bezier(.2,.9,.3,1.2) .3s both}.stage.enter .mc>:nth-child(2){animation-delay:.08s}.stage.enter .mc>:nth-child(3){animation-delay:.16s}.stage.enter .mc>:nth-child(4){animation-delay:.24s}.stage.enter .mc>:nth-child(5){animation-delay:.32s}.stage.enter .mc>:nth-child(6){animation-delay:.4s}
 .stage .lw-end .lg{animation:logo-bounce 4s ease-in-out infinite}
 .stage.enter .lw-end .lg{animation:logo-in .85s cubic-bezier(.2,.9,.3,1.2) .45s both,logo-bounce 4s ease-in-out 2s infinite}
 .stage.enter .lw-bat{animation:in-rise .6s ease-out .35s both}
@@ -359,7 +419,13 @@ function applyBall(S,ev){
 function finishInnings(S){
   const inn=S.inn[S.cur];inn.done=true;S.brk='';
   if(S.cur===0&&S.inn.length===1){S.status='break';S.target=inn.runs+1}
-  else{S.status='complete';S.result=resultText(S)}
+  else{S.status='complete';S.result=resultText(S);recordFx(S)}
+}
+function recordFx(S){
+  const id=S.match.fx;if(!id||!S.schedule)return;
+  const f=S.schedule.find(x=>x.id===id),a=S.inn[0],b=S.inn[1];if(!f||!b)return;
+  const sd=i=>({n:S.teams[i.bat].name,r:i.runs,w:i.wkts,b:i.balls});
+  f.res={a:sd(a),b:sd(b),q:S.match.overs,win:b.runs>a.runs?S.teams[b.bat].name:a.runs>b.runs?S.teams[a.bat].name:'',text:S.result};
 }
 function resultText(S){
   const a=S.inn[0],b=S.inn[1];if(!b)return '';
@@ -376,7 +442,7 @@ function applyToss(S,w,c){
   if(S.cur!==0||S.inn[0].balls>0)return false;
   const bf=c==='bat'?w:1-w;
   S.match.tossWinner=w;S.match.tossChoice=c;S.match.battingFirst=bf;
-  S.match.toss=S.teams[w].name+' won the toss and elected to '+(c==='bat'?'bat':'field');
+  S.match.toss=S.teams[w].name+' won the toss and elected to '+(c==='bat'?'bat':'field');S.match.tossAnn=true;
   S.inn=[mkInn(bf)];S.status='live';S.target=0;S.result='';
   return true;
 }
@@ -388,6 +454,7 @@ function defaultState(){
       {name:'Himal Hawks',short:'HHK',color:'#e8473a',logo:'',players:['A. Thapa','R. Karki','S. Gurung','P. Shrestha','B. Rai','N. Magar','K. Adhikari','M. Tamang','D. Basnet','S. Limbu','T. Bhandari']},
       {name:'Terai Tigers',short:'TTG',color:'#2d9cdb',logo:'',players:['J. Khadka','L. Poudel','H. Chaudhary','V. Sharma','G. Oli','C. Pun','R. Bista','U. Dahal','P. Joshi','M. Subedi','Y. Rana']}
     ],
+    tour:{name:'',teams:[],rounds:1,overs:20,start:'',perDay:2,times:'10:00,14:30',venue:'',stage:'League',win:2,tie:1,nr:1,q:4},
     ov:{key:'green',fx:true,showSponsor:true,style:'team',c1:'#1d4ed8',c2:'#e11d48',bgImg:'',bgDim:45},
     brk:'',
     schedule:[{id:'s1',a:'Himal Hawks',b:'Mustang Mavericks',when:'2026-11-20T14:00',venue:'Tundikhel Ground',stage:'Match 13 \u00B7 Group B',overs:20},{id:'s2',a:'Terai Tigers',b:'Koshi Kings',when:'2026-11-22T10:30',venue:'Pokhara Rangasala',stage:'Match 14 \u00B7 Group A',overs:20}],
@@ -415,7 +482,7 @@ function seed(){
 const app=document.getElementById('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ink(hex){const h=String(hex||'#888888').replace('#','');const n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16)||0;return(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>150?'#0b0f0d':'#ffffff'}
-function setPath(o,p,v){const k=p.split('.');let c=o;for(let i=0;i<k.length-1;i++)c=c[k[i]];c[k[k.length-1]]=v}
+function setPath(o,p,v){const k=p.split('.');let c=o;for(let i=0;i<k.length-1;i++){if(c[k[i]]==null||typeof c[k[i]]!=='object')c[k[i]]={};c=c[k[i]]}c[k[k.length-1]]=v}
 
 /* ---------- input safety: every state from storage, other tabs or the shared database passes through here ---------- */
 const IMG_OK=/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/]+=*$/;
@@ -586,7 +653,7 @@ function bowlingTable(inn){
 }
 function abbr(n){const w=String(n).trim().split(/\s+/).filter(Boolean);return(w.length>1?w.map(x=>x[0]).join('').slice(0,3):(w[0]||'TBD').slice(0,3)).toUpperCase()}
 function fmtWhen(w){const d=new Date(w);return isNaN(d)?w:d.toLocaleString([],{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
-function sched(){return(S.schedule||[]).slice().sort((x,y)=>String(x.when).localeCompare(String(y.when)))}
+function sched(){return(S.schedule||[]).filter(f=>!f.res).sort((x,y)=>String(x.when).localeCompare(String(y.when)))}
 function fixtureRow(f,admin){
   const arm=ui.arm==='sch-use:'+f.id;
   return '<div class="tm" style="align-items:flex-start;flex-wrap:wrap"><div class="tmn" style="min-width:200px"><b style="font-size:22px">'+esc(f.a)+' v '+esc(f.b)+'</b><span>'+esc(fmtWhen(f.when))+' \u00B7 '+esc(f.venue)+' \u00B7 '+esc(f.stage)+' \u00B7 '+(f.overs|0)+' overs</span></div>'+
@@ -694,6 +761,10 @@ function teamCard(i){
    '<div class="logoup">'+lg(T,64)+'<label>Team logo<input type="file" accept="image/*" data-logo="teams.'+i+'.logo"></label>'+(T.logo?'<button class="btn" data-act="clear-logo" data-p="teams.'+i+'.logo">Remove</button>':'')+'</div>'+
    '<label>Players (one per line, batting order)<textarea data-path="teams.'+i+'.players" data-kind="lines">'+esc(T.players.join('\n'))+'</textarea></label></div>';
 }
+function startCard(){
+  const v=String(S.match.start||'').slice(0,16);
+  return '<div class="card stack"><h3>Starting screen</h3><div class="small muted">Used by the Starting soon overlay: countdown, both team logos, date and the toss update. Setting up a match from the schedule fills the time in for you.</div><div class="fields"><label>Match starts at<input type="datetime-local" data-path="match.start" value="'+esc(v)+'"></label><label class="chk" style="align-self:end"><input type="checkbox" data-path="match.tossAnn"'+(S.match.tossAnn?' checked':'')+'> Show the toss result on the starting screen</label></div></div>';
+}
 function syncCard(){
   const u=fbUrl();
   return '<div class="card stack"><h2>Online sync (Firebase)</h2><div class="small muted">Paste your Firebase Realtime Database URL so the scorer, other browsers and OBS all share one live match. '+(u?'Connected to <b>'+esc(u)+'</b>.':'Not connected: this device only.')+'</div>'+
@@ -708,6 +779,7 @@ function adminView(){
    tossFields(S.inn[0].balls>0||S.cur>0)+'</div>'+
    '<div class="small muted">'+esc(S.match.toss)+(S.inn[0].balls>0||S.cur>0?'. Toss is locked once play starts; press Start new match to change it.':'')+'</div>'+
    '<div class="row">'+armBtn('apply-setup','Start new match','pri')+'<span class="small muted">Clears all scoring and starts the first innings with the settings above.</span></div></div>'+
+   startCard()+
    syncCard()+
    scheduleCard()+
    '<div class="grid g2">'+teamCard(0)+teamCard(1)+'</div>'+
@@ -782,6 +854,253 @@ function ovFull(o){
 }
 
 
+
+function startMs(S){
+  let w=S.match.start;
+  if(!w){const f=(S.schedule||[]).find(x=>String(x.a).toLowerCase()===S.teams[0].name.toLowerCase()&&String(x.b).toLowerCase()===S.teams[1].name.toLowerCase());w=f?f.when:''}
+  const t=w?new Date(w).getTime():NaN;return isNaN(t)?0:t;
+}
+let stPrevLeft=-1;
+function stSwap(S,L){const i=S.teams.indexOf(L),sw=stPrevLeft>=0&&stPrevLeft!==i;stPrevLeft=i;return sw}
+function ovStartBreak(o){
+  const S=o.S,A=S.teams[0],B=S.teams[1],inb=S.status==='break',bi=inb?S.inn[0]:o.inn,T=S.teams[bi.bat],C=S.teams[1-bi.bat],GL=T,GR=C;
+  const title=(inb?'Innings break':S.brk).toUpperCase();
+  const bats=bi.batters.slice().sort((a,b)=>b.r-a.r||a.b-b.b)[0],bowl=bi.bowlers.slice().sort((a,b)=>b.w-a.w||a.r-b.r)[0];
+  let line;
+  if(inb){const tot=S.match.overs*6;line='<span>TARGET <b>'+S.target+'</b></span><i></i><span>'+esc(C.short||C.name)+' NEED <b>'+S.target+'</b> OFF <b>'+tot+'</b></span><i></i><span>RRR <b>'+(S.target/S.match.overs).toFixed(2)+'</b></span>'}
+  else if(S.cur===1){const rrr=o.left>0?(o.need*6/o.left).toFixed(2):'0.00';line='<span>TARGET <b>'+S.target+'</b></span><i></i><span>NEED <b>'+Math.max(o.need,0)+'</b> OFF <b>'+o.left+'</b></span><i></i><span>RRR <b>'+rrr+'</b></span>'}
+  else line='<span>CRR <b>'+o.crr+'</b></span><i></i><span>PROJECTED <b>'+Math.round(parseFloat(o.crr)*S.match.overs)+'</b></span>';
+  const mid='<div class="st-vs brk">'+esc(title)+'</div><div class="st-lbl">'+esc(T.name)+'</div><div class="st-sc">'+bi.runs+'<i>/</i>'+bi.wkts+'</div><div class="st-ov2">'+ov(bi.balls)+' <em>/ '+S.match.overs+' OV</em></div><div class="mc-ln st-ln">'+line+'</div>';
+  const sw=stSwap(S,T);
+  const tm=(X,j)=>'<div class="st-tm'+(sw?' sw'+(j?'r':'l'):'')+'">'+lg(X,400)+'<b>'+esc(X.name)+'</b>'+(inb&&X===C?'<span class="mc-pill">TO CHASE</span>':(X===T?'<span class="mc-pill">'+(inb?'SET TARGET':'BATTING')+'</span>':''))+'</div>';
+  const bot='<div class="st-bc"><small class="st-tl">'+(inb?'NEXT UP':'UPDATE')+'</small><div class="st-pl"><span><b>'+(inb?esc(C.name)+' to chase '+S.target:'Play resumes shortly')+'</b></span><span>'+(inb?'Second innings starts soon':esc(S.brk))+'</span></div></div>'+
+   '<div class="st-bc cc"><small class="st-tl">'+(inb?'TOP SCORER':'TOP SCORER')+'</small><div class="st-pl">'+(bats?'<span><b>'+esc(bats.name)+'</b> '+bats.r+' <em>('+bats.b+')</em></span><span>'+bats.f+' fours · '+bats.s+' sixes</span>':'<span>-</span>')+'</div></div>'+
+   '<div class="st-bc"><small class="st-tl">BEST BOWLER</small><div class="st-pl">'+(bowl?'<span><b>'+esc(bowl.name)+'</b> '+bowl.w+'-'+bowl.r+' <em>('+ov(bowl.balls)+')</em></span><span>Economy '+(bowl.balls?(bowl.r*6/bowl.balls).toFixed(1):'0.0')+'</span>':'<span>-</span>')+'</div></div>';
+  return '<div class="mc st live">'+
+   '<div class="st-glow" style="background:radial-gradient(circle at 17% 48%,color-mix(in srgb,'+esc(GL.color)+' 62%,transparent) 0,transparent 46%),radial-gradient(circle at 83% 48%,color-mix(in srgb,'+esc(GR.color)+' 62%,transparent) 0,transparent 46%)"></div>'+
+   '<div class="mc-top"><div class="mc-ev">'+evLogo(S,64)+'<div><b>'+esc(S.event.name)+'</b><span>'+esc(S.event.venue)+'</span></div></div><div class="mc-vs"><strong style="margin:0">'+esc(S.event.stage)+'</strong></div><div class="mc-live break"><i></i>BREAK</div></div>'+
+   '<div class="st-main">'+tm(T,0)+'<div class="st-mid">'+mid+'</div>'+tm(C,1)+'</div>'+
+   '<div class="st-toss">'+bot+'</div>'+
+   '<div class="mc-ft"><span class="tag brk">BREAK</span><span>'+esc(S.match.toss||'')+'</span><span class="d">'+esc(S.event.stage)+' · '+esc(S.event.venue)+'</span></div></div>';
+}
+function ovStartLive(o){
+  if(o.S.status==='break'&&o.S.inn.length===1||(o.S.brk&&o.S.status==='live'&&o.inn))return ovStartBreak(o);
+  const S=o.S,inn=o.inn,A=S.teams[0],B=S.teams[1],done=S.status==='complete',brk=S.status==='break',GL=o.bt,GR=o.bl;
+  const bi=S.teams.indexOf(o.bt);
+  const L1=(S.cur===1||done)?S.inn[0]:null;
+  let line='';
+  if(S.cur===1&&!done){
+    const rrr=o.left>0?(o.need*6/o.left).toFixed(2):'0.00';
+    line='<span>TARGET <b>'+S.target+'</b></span><i></i><span>NEED <b>'+Math.max(o.need,0)+'</b> OFF <b>'+o.left+'</b></span><i></i><span>CRR <b>'+o.crr+'</b></span><i></i><span>RRR <b>'+rrr+'</b></span>';
+  }else if(!done){
+    line='<span>CRR <b>'+o.crr+'</b></span><i></i><span>PROJECTED <b>'+Math.round(parseFloat(o.crr)*S.match.overs)+'</b></span>';
+  }
+  const Lt=o.bt,Rt=o.bl,sw=stSwap(S,Lt);
+  const tm=(T,j)=>'<div class="st-tm'+(sw?' sw'+(j?'r':'l'):'')+'">'+lg(T,400)+'<b>'+esc(T.name)+'</b>'+(!done&&T===o.bt?'<span class="mc-pill">BATTING</span>':'')+'</div>';
+  const mid=done?
+    '<div class="st-vs">FINAL</div><div class="st-res">'+esc(o.status)+'</div><div class="st-fin">'+S.inn.filter(i=>i&&(i.balls>0||i.runs>0)).map(i=>'<span>'+esc(S.teams[i.bat].short||S.teams[i.bat].name)+' <b>'+i.runs+'/'+i.wkts+'</b> <em>('+ov(i.balls)+')</em></span>').join('')+'</div>'
+   :'<div class="st-vs">'+(brk?'BREAK':'LIVE')+'</div><div class="st-lbl">'+esc(o.bt.name)+'</div><div class="st-sc">'+inn.runs+'<i>/</i>'+inn.wkts+'</div><div class="st-ov2">'+o.overs+' <em>/ '+S.match.overs+' OV</em></div><div class="mc-ln st-ln">'+line+'</div>';
+  const live=S.status==='live'&&o.st&&o.ns;
+  const bat=b=>b?'<span><b>'+esc(b.name)+(b===o.st?' *':'')+'</b> '+b.r+' <em>('+b.b+')</em></span>':'';
+  const bot=live?
+    '<div class="st-bc"><small class="st-tl">THIS OVER</small><div class="chips">'+(chipsHtml(inn)||'<span class="mc-none">New over</span>')+'</div></div>'+
+    '<div class="st-bc cc"><small class="st-tl">BATTING</small><div class="st-pl">'+bat(o.st)+bat(o.ns)+'</div></div>'+
+    '<div class="st-bc"><small class="st-tl">BOWLING</small><div class="st-pl">'+(o.bw?'<span><b>'+esc(o.bw.name)+'</b> '+o.bw.w+'-'+o.bw.r+' <em>('+ov(o.bw.balls)+')</em></span>':'')+'</div></div>'
+   :'<div class="st-tt"><small class="st-tl">MATCH STATUS</small><b>'+esc(o.status)+'</b></div>';
+  return '<div class="mc st live">'+
+   '<div class="st-glow" style="background:radial-gradient(circle at 17% 48%,color-mix(in srgb,'+esc(GL.color)+' 62%,transparent) 0,transparent 46%),radial-gradient(circle at 83% 48%,color-mix(in srgb,'+esc(GR.color)+' 62%,transparent) 0,transparent 46%)"></div>'+
+   '<div class="mc-top"><div class="mc-ev">'+evLogo(S,64)+'<div><b>'+esc(S.event.name)+'</b><span>'+esc(S.event.venue)+'</span></div></div><div class="mc-vs"><strong style="margin:0">'+esc(S.event.stage)+'</strong></div><div class="mc-live '+(done?'final':brk?'break':'')+'"><i></i>'+(done?'FINAL':brk?'BREAK':'LIVE')+'</div></div>'+
+   '<div class="st-main">'+tm(Lt,0)+'<div class="st-mid">'+mid+'</div>'+tm(Rt,1)+'</div>'+
+   '<div class="st-toss">'+bot+'</div>'+
+   '<div class="mc-ft"><span class="tag">'+(done?'FINAL':'LIVE')+'</span><span>'+esc(S.match.toss||'')+'</span><span class="d">'+esc(S.event.stage)+' · '+esc(S.event.venue)+'</span></div></div>';
+}
+function ovStart(o){
+  const S=o.S,A=S.teams[0],B=S.teams[1],t=startMs(S),GL=A,GR=B;
+  if(o.inn&&(S.status!=='live'||S.inn[0].balls>0||S.cur>0||S.inn[0].over.length>0))return ovStartLive(o);
+  const pc=n=>'<div class="st-b"><b data-u="'+n[0]+'">00</b><small>'+n[1]+'</small></div>';
+  const known=S.status==='live'&&(S.match.tossAnn||S.inn[0].balls>0||S.cur>0);
+  const W=S.teams[S.match.tossWinner|0],BF=S.teams[S.match.battingFirst|0];
+  const when=t?new Date(t).toLocaleString([],{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}):'Start time to be announced';
+  const toss=known?
+    lg(W,112)+'<div class="st-tt"><small class="st-tl">TOSS UPDATE</small><b>'+esc(S.match.toss)+'</b><span>'+esc(BF.name)+' will bat first</span></div>'
+   :'<div class="st-tt wait"><small class="st-tl">TOSS UPDATE</small><b>Toss coming up shortly</b><span>The captains will walk out just before the start</span></div>';
+  return '<div class="mc st">'+
+   '<div class="st-glow" style="background:radial-gradient(circle at 17% 48%,color-mix(in srgb,'+esc(GL.color)+' 62%,transparent) 0,transparent 46%),radial-gradient(circle at 83% 48%,color-mix(in srgb,'+esc(GR.color)+' 62%,transparent) 0,transparent 46%)"></div>'+
+   '<div class="mc-top"><div class="mc-ev">'+evLogo(S,64)+'<div><b>'+esc(S.event.name)+'</b><span>'+esc(S.event.venue)+'</span></div></div><div class="mc-vs"><strong style="margin:0">'+esc(S.event.stage)+'</strong></div><div class="mc-live final"><i></i>STARTING SOON</div></div>'+
+   '<div class="st-main"><div class="st-tm">'+lg(A,400)+'<b>'+esc(A.name)+'</b></div>'+
+   '<div class="st-mid"><div class="st-vs">VS</div><div class="st-lbl" data-lbl>MATCH STARTS IN</div>'+
+   '<div class="st-cd" data-cd="'+t+'">'+pc(['d','DAYS'])+pc(['h','HOURS'])+pc(['m','MINUTES'])+pc(['s','SECONDS'])+'</div>'+
+   '<div class="st-when">'+esc(when)+'</div><div class="st-ov">'+esc(S.match.overs)+' OVERS MATCH</div></div>'+
+   '<div class="st-tm">'+lg(B,400)+'<b>'+esc(B.name)+'</b></div></div>'+
+   '<div class="st-toss">'+toss+'</div>'+
+   '<div class="mc-ft"><span class="tag">STARTING SOON</span><span>'+esc(S.event.name)+'</span><span class="d">'+esc(S.event.stage)+' · '+esc(S.event.venue)+'</span></div></div>';
+}
+function tickCd(){
+  document.querySelectorAll('[data-cd]').forEach(el=>{
+    const t=+el.dataset.cd;if(!t){el.hidden=true;return}
+    let ms=t-Date.now();const go=ms<=0;if(go)ms=0;
+    const sec=Math.floor(ms/1000),v={d:Math.floor(sec/86400),h:Math.floor(sec%86400/3600),m:Math.floor(sec%3600/60),s:sec%60};
+    el.querySelectorAll('[data-u]').forEach(b=>{const u=b.dataset.u,x=String(v[u]).padStart(2,'0');if(b.textContent!==x)b.textContent=x;if(u==='d')b.parentNode.hidden=v.d===0});
+    el.classList.toggle('go',go);
+    const l=el.parentNode.querySelector('[data-lbl]');if(l){const x=go?'STARTING NOW':'MATCH STARTS IN';if(l.textContent!==x)l.textContent=x}
+  });
+}
+setInterval(tickCd,500);
+
+/* ---------- tournament: setup, league fixtures, points table ---------- */
+const TPAL=['#e0382c','#2c8fd6','#2eaa6b','#f1b84b','#8a5cf0','#e8742c','#14a3a3','#d6409f','#6b7f2a','#3a5fcf','#a14a2a','#5b6b7a'];
+const TP=S=>S.tour||{name:'',teams:[],rounds:1,overs:20,start:'',perDay:2,times:'10:00,14:30',venue:'',stage:'League',win:2,tie:1,nr:1,q:4};
+const tourTeams=S=>(S.tour&&Array.isArray(S.tour.teams))?S.tour.teams:[];
+function tourTeam(S,name){
+  const n=String(name).toLowerCase();
+  return tourTeams(S).find(t=>String(t.name).toLowerCase()===n)||S.teams.find(t=>String(t.name).toLowerCase()===n)||{name:name,short:abbr(name),color:'#2a3a32',logo:''};
+}
+function rrRounds(names,double){
+  const a=names.slice();if(a.length%2)a.push(null);
+  const n=a.length,out=[];
+  for(let r=0;r<n-1;r++){const m=[];for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];if(x&&y)m.push(r%2?[y,x]:[x,y])}out.push(m);a.splice(1,0,a.pop())}
+  return double?out.concat(out.map(r=>r.map(m=>[m[1],m[0]]))):out;
+}
+function genFixtures(S){
+  const P=TP(S),names=tourTeams(S).map(t=>t.name);
+  const rounds=rrRounds(names,(P.rounds|0)>=2),times=String(P.times||'10:00').split(',').map(x=>x.trim()).filter(x=>/^\d{1,2}:\d{2}$/.test(x));
+  if(!times.length)times.push('10:00');
+  const perDay=Math.max(1,Math.min(6,P.perDay|0||2));
+  let d0=P.start&&/^\d{4}-\d{2}-\d{2}$/.test(P.start)?P.start:'';
+  const base=d0?new Date(+d0.slice(0,4),+d0.slice(5,7)-1,+d0.slice(8,10)):new Date();
+  if(!d0)base.setDate(base.getDate()+1);
+  const z=n=>String(n).padStart(2,'0'),list=[];let k=0;
+  rounds.forEach((r,ri)=>r.forEach(m=>{
+    const day=Math.floor(k/perDay),slot=k%perDay,d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+day);
+    const t=times[slot%times.length].padStart(5,'0');
+    list.push({id:'t'+(k+1)+Date.now().toString(36).slice(-3),a:m[0],b:m[1],when:d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+t,venue:P.venue||S.event.venue,stage:'Match '+(k+1)+' · '+(P.stage||'League'),overs:P.overs|0||20,tour:1,rd:ri+1});
+    k++;
+  }));
+  return list;
+}
+function standings(S){
+  const P=TP(S),rows=tourTeams(S).map(t=>({t:t,p:0,w:0,l:0,tie:0,nr:0,pts:0,rf:0,bf:0,ra:0,ba:0,nrr:0}));
+  const by=n=>rows.find(r=>String(r.t.name).toLowerCase()===String(n).toLowerCase());
+  (S.schedule||[]).filter(f=>f.tour&&!f.ko&&f.res).forEach(f=>{
+    const x=by(f.res.a.n),y=by(f.res.b.n);if(!x||!y)return;
+    x.p++;y.p++;
+    if(f.res.win==='NR'){x.nr++;y.nr++;x.pts+=P.nr|0;y.pts+=P.nr|0;return}
+    const q=(f.res.q||20)*6,fb=u=>u.w>=10?q:u.b;
+    x.rf+=f.res.a.r;x.bf+=fb(f.res.a);x.ra+=f.res.b.r;x.ba+=fb(f.res.b);
+    y.rf+=f.res.b.r;y.bf+=fb(f.res.b);y.ra+=f.res.a.r;y.ba+=fb(f.res.a);
+    if(!f.res.win){x.tie++;y.tie++;x.pts+=P.tie|0;y.pts+=P.tie|0}
+    else{const w=by(f.res.win),l=w===x?y:x;if(w){w.w++;w.pts+=P.win|0}if(l)l.l++}
+  });
+  rows.forEach(r=>{r.nrr=(r.bf?r.rf/(r.bf/6):0)-(r.ba?r.ra/(r.ba/6):0)});
+  return rows.sort((a,b)=>b.pts-a.pts||b.w-a.w||b.nrr-a.nrr||String(a.t.name).localeCompare(String(b.t.name)));
+}
+const fmtNrr=v=>(v>0?'+':'')+v.toFixed(3);
+const fmtSc=u=>u.r+'/'+u.w+' ('+ov(u.b)+')';
+function standTable(S){
+  const rows=standings(S);if(!rows.length)return '<div class="small muted">No teams yet. Add teams in the setup below.</div>';
+  const q=TP(S).q|0;
+  return '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th class="l">Team</th><th>P</th><th>W</th><th>L</th><th>T</th><th>NR</th><th>Pts</th><th>NRR</th></tr></thead><tbody>'+
+   rows.map((r,i)=>'<tr'+(q&&i<q?' class="qual"':'')+'><td>'+(i+1)+'</td><td class="l"><span class="tdot" style="background:'+esc(r.t.color)+'"></span>'+esc(r.t.name)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.l+'</td><td>'+r.tie+'</td><td>'+r.nr+'</td><td><b>'+r.pts+'</b></td><td>'+fmtNrr(r.nrr)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function tourFixRow(f,admin){
+  const rf=ui.rf===f.id,A=tourTeam(S,f.a),B=tourTeam(S,f.b);
+  let mid;
+  if(f.res)mid='<div class="small"><span style="font-weight:700;color:var(--fg)">'+(f.res.win==='NR'?'No result':esc(f.res.text||(f.res.win?f.res.win+' won':'Match tied')))+'</span></div><div class="small muted">'+esc(f.res.a.n)+' '+fmtSc(f.res.a)+' · '+esc(f.res.b.n)+' '+fmtSc(f.res.b)+'</div>';
+  else mid='<div class="small muted">'+esc(fmtWhen(f.when))+' · '+esc(f.venue||'')+'</div>';
+  let h='<div class="tm" style="align-items:flex-start;flex-wrap:wrap"><div class="tmn" style="min-width:220px;flex:1"><b style="font-size:20px">'+esc(f.a)+' v '+esc(f.b)+'</b><span>'+esc(f.stage||'')+'</span>'+mid+'</div>';
+  if(admin){
+    const arm=ui.arm==='sch-use:'+f.id;
+    h+='<div class="row">'+(f.res?'':'<button class="btn" data-act="sch-use" data-id="'+esc(f.id)+'" data-arm="1">'+(arm?'Tap again: replaces current match':'Set up this match')+'</button>')+'<button class="btn" data-act="fx-res" data-id="'+esc(f.id)+'">'+(f.res?'Edit result':'Enter result')+'</button>'+(f.res?'<button class="btn" data-act="fx-res-clear" data-id="'+esc(f.id)+'">Clear result</button>':'')+'<button class="btn" data-act="fx-del" data-id="'+esc(f.id)+'">Remove</button></div>';
+  }
+  h+='</div>';
+  if(admin&&rf){
+    const r=f.res||{a:{n:f.a,r:'',w:'',b:0},b:{n:f.b,r:'',w:'',b:0},win:''};
+    const ovs=u=>u.b?ov(u.b):'';
+    const sel=f.res?(f.res.win==='NR'?'NR':f.res.win===''?'T':(String(f.res.win).toLowerCase()===String(f.a).toLowerCase()?'A':'B')):'A';
+    h+='<div class="card stack" style="background:var(--surface-2)"><div class="fields"><label>Result<select id="rs-w"><option value="A"'+(sel==='A'?' selected':'')+'>'+esc(f.a)+' won</option><option value="B"'+(sel==='B'?' selected':'')+'>'+esc(f.b)+' won</option><option value="T"'+(sel==='T'?' selected':'')+'>Tied</option><option value="NR"'+(sel==='NR'?' selected':'')+'>No result</option></select></label></div>'+
+     '<div class="fields"><label>'+esc(f.a)+' runs<input id="rs-ar" type="number" min="0" value="'+esc(r.a.r)+'"></label><label>wickets<input id="rs-aw" type="number" min="0" max="10" value="'+esc(r.a.w)+'"></label><label>overs faced<input id="rs-ao" placeholder="18.3" value="'+esc(ovs(r.a))+'"></label></div>'+
+     '<div class="fields"><label>'+esc(f.b)+' runs<input id="rs-br" type="number" min="0" value="'+esc(r.b.r)+'"></label><label>wickets<input id="rs-bw" type="number" min="0" max="10" value="'+esc(r.b.w)+'"></label><label>overs faced<input id="rs-bo" placeholder="20" value="'+esc(ovs(r.b))+'"></label></div>'+
+     (ui.err&&ui.errAt==='rs'?'<div class="err">'+esc(ui.err)+'</div>':'')+'<div class="small muted">Runs, wickets and overs feed the net run rate. A side that was all out is counted as facing its full quota of overs.</div><div><button class="btn pri" data-act="fx-res-save" data-id="'+esc(f.id)+'">Save result</button></div></div>';
+  }
+  return h;
+}
+function tourFixtures(admin){
+  const l=(S.schedule||[]).filter(f=>f.tour).slice().sort((x,y)=>String(x.when).localeCompare(String(y.when)));
+  if(!l.length)return '<div class="small muted">No fixtures yet. Add teams and press Generate league fixtures.</div>';
+  const out=[];let cur='';
+  l.forEach(f=>{const d=String(f.when).slice(0,10);if(d!==cur){cur=d;let t;try{t=new Date(d+'T00:00').toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})}catch(e){t=d}out.push('<div class="small muted" style="margin-top:14px;letter-spacing:.08em;text-transform:uppercase">'+esc(t)+'</div>')}out.push(tourFixRow(f,admin))});
+  return out.join('');
+}
+
+function addFixCard(){
+  const T=tourTeams(S),d=ui.fa||{},opt=(v)=>T.map(t=>'<option'+(v===t.name?' selected':'')+'>'+esc(t.name)+'</option>').join('');
+  const P=TP(S),st=d.stage||'League';
+  return '<div class="card stack"><h2>Make a fixture</h2><div class="small muted">Add a single match yourself: a league game, or a knockout such as a semi-final or final. Knockout matches are listed with the fixtures but do not count in the points table.</div>'+
+   (T.length<2?'<div class="small muted">Add at least two teams first.</div>':
+   '<div class="fields"><label>Team A<select id="fa-a">'+opt(d.a)+'</select></label><label>Team B<select id="fa-b">'+opt(d.b||(T[1]&&T[1].name))+'</select></label>'+
+   '<label>Date and time<input id="fa-when" type="datetime-local" value="'+esc(d.when||'')+'"></label><label>Venue<input id="fa-venue" value="'+esc(d.venue!=null?d.venue:(P.venue||S.event.venue))+'"></label>'+
+   '<label>Stage<select id="fa-stage">'+['League','Quarter-final','Eliminator','Qualifier','Semi-final','Final','Other'].map(x=>'<option'+(st===x?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+   '<label>Custom stage name (if Other)<input id="fa-stage2" value="'+esc(d.stage2||'')+'" placeholder="Third place play-off"></label>'+
+   '<label>Overs<input id="fa-ov" type="number" min="1" max="50" value="'+(d.overs||P.overs||20)+'"></label></div>'+
+   (ui.err&&ui.errAt==='fa'?'<div class="err">'+esc(ui.err)+'</div>':'')+
+   '<div class="row"><button class="btn pri" data-act="fx-add">Add fixture</button><button class="btn" data-act="fx-sf"'+(T.length<4?' disabled':'')+'>Create semi-finals from top 4</button><button class="btn" data-act="fx-final">Create final</button></div>')+'</div>';
+}
+function tournamentView(){
+  const P=TP(S),T=tourTeams(S),canEdit=true;
+  const done=(S.schedule||[]).filter(f=>f.tour&&!f.ko&&f.res).length,all=(S.schedule||[]).filter(f=>f.tour&&!f.ko).length;
+  let h='<div class="stack"><div class="card stack"><h2>'+esc(P.name||'Tournament')+' · Points table</h2>'+standTable(S)+'<div class="small muted">'+done+' of '+all+' league matches played. Points: win '+(P.win|0)+', tie '+(P.tie|0)+', no result '+(P.nr|0)+'. Ties on points are split by wins, then net run rate. Results are filled in automatically when a match set up from a fixture finishes.</div></div>';
+  h+='<div class="card stack"><h2>Fixtures and results</h2>'+tourFixtures(true)+'</div>';
+  const preset=T.map(t=>t.name).join('\n');
+  h+='<div class="card stack"><h2>Tournament setup</h2><div class="fields"><label>Tournament name<input data-path="tour.name" value="'+esc(P.name)+'" placeholder="Himal Premier Cup"></label>'+
+   '<label>Format<select data-path="tour.rounds" data-kind="int"><option value="1"'+((P.rounds|0)<2?' selected':'')+'>Single round robin (play each team once)</option><option value="2"'+((P.rounds|0)>=2?' selected':'')+'>Double round robin (home and away)</option></select></label>'+
+   '<label>Overs per match<input type="number" min="1" max="50" data-path="tour.overs" data-kind="int" value="'+(P.overs|0)+'"></label>'+
+   '<label>First match date<input type="date" data-path="tour.start" value="'+esc(P.start)+'"></label>'+
+   '<label>Matches per day<input type="number" min="1" max="6" data-path="tour.perDay" data-kind="int" value="'+(P.perDay|0)+'"></label>'+
+   '<label>Start times (comma separated)<input data-path="tour.times" value="'+esc(P.times)+'" placeholder="10:00,14:30"></label>'+
+   '<label>Venue<input data-path="tour.venue" value="'+esc(P.venue)+'" placeholder="'+esc(S.event.venue)+'"></label>'+
+   '<label>Stage label<input data-path="tour.stage" value="'+esc(P.stage)+'"></label></div>'+
+   '<div class="fields"><label>Points for a win<input type="number" min="0" data-path="tour.win" data-kind="int" value="'+(P.win|0)+'"></label><label>Points for a tie<input type="number" min="0" data-path="tour.tie" data-kind="int" value="'+(P.tie|0)+'"></label><label>Points for no result<input type="number" min="0" data-path="tour.nr" data-kind="int" value="'+(P.nr|0)+'"></label><label>Highlight top places<input type="number" min="0" max="12" data-path="tour.q" data-kind="int" value="'+(P.q|0)+'"></label></div></div>';
+  h+='<div class="card stack"><h2>Teams</h2><label>Team names (one per line, 2 to 12)<textarea id="tr-teams" rows="'+Math.max(4,T.length+1)+'" placeholder="Himal Hawks&#10;Terai Tigers&#10;Koshi Kings">'+esc(preset)+'</textarea></label>'+
+   (ui.err&&ui.errAt==='tr'?'<div class="err">'+esc(ui.err)+'</div>':'')+
+   '<div><button class="btn pri" data-act="tr-teams">Save teams</button></div>'+
+   (T.length?'<div>'+T.map((t,i)=>'<div class="tm"><div class="logoup">'+lg(t,56)+'<label>'+esc(t.name)+' logo<input type="file" accept="image/*" data-logo="tour.teams.'+i+'.logo"></label>'+(t.logo?'<button class="btn" data-act="clear-logo" data-p="tour.teams.'+i+'.logo">Remove</button>':'')+'</div><label style="max-width:120px">Colour<input type="color" data-path="tour.teams.'+i+'.color" value="'+esc(t.color)+'"></label></div>').join('')+'</div>':'')+'</div>';
+  h+=addFixCard();
+  const n=T.length,mc=n*(n-1)/2*((P.rounds|0)>=2?2:1);
+  h+='<div class="card stack"><h2>Fixtures</h2><div class="small muted">'+(n<2?'Add at least two teams first.':'This builds '+mc+' league matches ('+n+' teams, '+((P.rounds|0)>=2?'home and away':'each team plays every other once')+'), spread across days using the date and times above. It replaces any league fixtures already generated, including their results.')+'</div>'+
+   '<div class="row"><button class="btn pri" data-act="tr-gen" data-arm="1"'+(n<2?' disabled':'')+'>'+(ui.arm==='tr-gen'?'Tap again to replace fixtures':'Generate league fixtures')+'</button>'+(all?'<button class="btn" data-act="tr-clear" data-arm="1">'+(ui.arm==='tr-clear'?'Tap again to remove all':'Remove league fixtures')+'</button>':'')+'</div></div>';
+  return h+'</div>';
+}
+/* overlays */
+function ovTable(o){
+  const S=o.S,rows=standings(S),n=Math.max(rows.length,1),rh=Math.min(110,Math.floor(700/n)),q=TP(S).q|0,sp=spImg(S);
+  const body=rows.length?rows.map((r,i)=>'<div class="tb-r'+(q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+';height:'+rh+'px"><span class="po">'+(i+1)+'</span>'+lg(r.t,Math.round(rh*.8))+'<b>'+esc(r.t.name)+'</b><span>'+r.p+'</span><span>'+r.w+'</span><span>'+r.l+'</span><span>'+r.tie+'</span><span>'+r.nr+'</span><span class="pt">'+r.pts+'</span><span class="nr">'+fmtNrr(r.nrr)+'</span></div>').join(''):'<div class="mc-none" style="padding:60px;text-align:center;font-size:40px">Teams will appear here once the tournament is set up</div>';
+  return '<div class="mc tb"><div class="mc-top"><div class="mc-ev">'+evLogo(S,64)+'<div><b>'+esc(TP(S).name||S.event.name)+'</b><span>'+esc(S.event.venue)+'</span></div></div><div class="mc-vs"><strong style="margin:0">POINTS TABLE</strong></div><div class="tb-sp">'+(sp||'')+'</div></div>'+
+   '<div class="tb-card"><div class="tb-h"><span class="po">#</span><span></span><b>TEAM</b><span>P</span><span>W</span><span>L</span><span>T</span><span>NR</span><span>PTS</span><span class="nr">NRR</span></div>'+body+'</div>'+
+   '<div class="mc-ft"><span class="tag">STANDINGS</span><span>'+(q?'Top '+q+' highlighted':'')+'</span><span class="d">Win '+(TP(S).win|0)+' · Tie '+(TP(S).tie|0)+' · No result '+(TP(S).nr|0)+'</span></div></div>';
+}
+
+function ovTableCard(o,tall){
+  const S=o.S,rows=standings(S),n=Math.max(rows.length,1),rh=Math.min(tall?112:84,Math.floor((tall?1380:740)/n)),q=TP(S).q|0,sp=spImg(S);
+  const body=rows.length?rows.map((r,i)=>'<div class="tc-r'+(q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+';height:'+rh+'px"><span class="po">'+(i+1)+'</span>'+lg(r.t,Math.round(rh*.78))+'<b>'+esc(r.t.name)+'</b><span>'+r.p+'</span><span>'+r.w+'</span><span>'+r.l+'</span><span class="pt">'+r.pts+'</span><span class="nr">'+fmtNrr(r.nrr)+'</span></div>').join(''):'<div class="mc-none" style="padding:40px;text-align:center;font-size:34px">Set up the tournament to see the table</div>';
+  return '<div class="stk tc"><div class="tc-top">'+evLogo(S,tall?90:76)+'<div><b>'+esc(TP(S).name||S.event.name)+'</b><span>POINTS TABLE</span></div>'+(sp?'<div class="tc-sp">'+sp+'</div>':'')+'</div>'+
+   '<div class="tc-card"><div class="tc-h"><span>#</span><span></span><b>TEAM</b><span>P</span><span>W</span><span>L</span><span>PTS</span><span>NRR</span></div>'+body+'</div></div>';
+}
+function ovTableStrip(o){
+  const S=o.S,rows=standings(S).slice(0,8),q=TP(S).q|0;
+  if(!rows.length)return '';
+  return '<div class="ts"><div class="ts-l"><small>'+esc(TP(S).name||S.event.name)+'</small><b>POINTS TABLE</b></div><div class="ts-g" style="grid-template-columns:repeat('+rows.length+',1fr)">'+
+   rows.map((r,i)=>'<div class="ts-c'+(q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+'"><span class="po">'+(i+1)+'</span>'+lg(r.t,64)+'<div class="ts-n"><b>'+esc(r.t.short||abbr(r.t.name))+'</b><small>'+r.p+'P · '+r.w+'W</small></div><span class="pt">'+r.pts+'</span></div>').join('')+'</div></div>';
+}
+function ovFixtures(o){
+  const S=o.S,all=(S.schedule||[]).filter(f=>f.tour&&true),up=all.filter(f=>!f.res).sort((a,b)=>String(a.when).localeCompare(String(b.when))).slice(0,5),dn=all.filter(f=>f.res).sort((a,b)=>String(b.when).localeCompare(String(a.when))).slice(0,5);
+  const side=(x,r)=>'<div class="fo-t'+(r?' r':'')+'">'+lg(tourTeam(S,x),70)+'<b>'+esc(x)+'</b></div>';
+  const upH=up.length?up.map(f=>{let d,t;try{const dt=new Date(f.when);d=dt.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});t=dt.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch(e){d=f.when;t=''}return '<div class="fo-m">'+side(f.a,0)+'<div class="fo-c"><em>VS</em><span>'+esc(d)+'</span><span class="tm2">'+esc(t)+'</span></div>'+side(f.b,1)+'</div>'}).join(''):'<div class="mc-none">No upcoming matches</div>';
+  const dnH=dn.length?dn.map(f=>'<div class="fo-m res">'+side(f.res.a.n,0)+'<div class="fo-c"><span class="sc">'+f.res.a.r+'/'+f.res.a.w+'</span><em>-</em><span class="sc">'+f.res.b.r+'/'+f.res.b.w+'</span></div>'+side(f.res.b.n,1)+'<div class="fo-r">'+esc(f.res.win==='NR'?'No result':(f.res.text||(f.res.win?f.res.win+' won':'Match tied')))+'</div></div>').join(''):'<div class="mc-none">No results yet</div>';
+  const sp=spImg(S);
+  return '<div class="mc fo"><div class="mc-top"><div class="mc-ev">'+evLogo(S,64)+'<div><b>'+esc(TP(S).name||S.event.name)+'</b><span>'+esc(S.event.venue)+'</span></div></div><div class="mc-vs"><strong style="margin:0">FIXTURES &amp; RESULTS</strong></div><div class="tb-sp">'+(sp||'')+'</div></div>'+
+   '<div class="fo-grid"><div class="fo-col"><h4>Upcoming</h4>'+upH+'</div><div class="fo-col"><h4>Latest results</h4>'+dnH+'</div></div>'+
+   '<div class="mc-ft"><span class="tag">SCHEDULE</span><span>'+esc(S.event.name)+'</span><span class="d">'+esc(S.event.venue)+'</span></div></div>';
+}
 function ovCentreDone(o){
   const S=o.S,sp=spImg(S),ini=n=>n.split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
   const ins=S.inn.filter(i=>i&&(i.balls>0||i.runs>0));
@@ -856,6 +1175,12 @@ function ovStack(o,v){
 const OVL={bug:['Score bug','Compact strip for the top-left corner. Leave it on all match.',1920,1080,ovBug],
   lower:['Lower third','Wide band at the bottom with batters, bowler and this over.',1920,1080,ovLower],
   full:['Full scoreboard','Whole screen card for breaks, wickets and replays.',1920,1080,ovFull],
+  table:['Points table','Full screen league standings with logos, points and net run rate.',1920,1080,ovTable],
+  tablestrip:['Table strip','Compact standings band for the bottom of the screen: every team with points.',1920,1080,ovTableStrip],
+  tablesq:['Table card (square)','1080 × 1080 points table for social posts.',1080,1080,function(o){return ovTableCard(o,false)}],
+  tablest:['Table card (vertical)','1080 × 1920 points table for reels and stories.',1080,1920,function(o){return ovTableCard(o,true)}],
+  fixtures:['Fixtures and results','Upcoming matches and latest results of the tournament.',1920,1080,ovFixtures],
+  start:['Starting soon','Pre-match screen: countdown to the start, both team logos, schedule and toss update.',1920,1080,ovStart],
   centre:['Match centre','Full screen live scoreboard: score, this over, recent overs, last wicket and players.',1920,1080,ovCentre],
   square:['Square card','1080 × 1080 for social posts and clips.',1080,1080,function(o){return ovStack(o,'sq')}],
   story:['Vertical card','1080 × 1920 for reels and stories.',1080,1920,function(o){return ovStack(o,'st')}]};
@@ -884,7 +1209,7 @@ function fitAll(){
 /* ---------- shell and routing ---------- */
 const route=()=>(location.hash||'#live').slice(1);
 function shell(body,r){
-  const tabs=[['live','Live'],['scorer','Scorer'],['admin','Admin'],['overlays','Overlays']];
+  const tabs=[['live','Live'],['scorer','Scorer'],['tournament','Tournament'],['admin','Admin'],['overlays','Overlays']];
   return '<div class="wrap"><header class="top"><div class="brand"><i></i>Boundary Board</div><nav class="tabs" aria-label="Sections">'+tabs.map(t=>'<a href="#'+t[0]+'"'+(r===t[0]?' aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav><div class="sync '+sync+'" id="sync"><i></i><span>'+SYNCTXT[sync]+'</span></div></header>'+body+'</div>';
 }
 let ovSeen='';const popPrev=new Map();
@@ -938,8 +1263,8 @@ function render(force){
   if(isOv){const k=OVL[r.slice(8)]?r.slice(8):'bug',d=OVL[k];app.innerHTML='<div class="fit" data-fit="win" data-w="'+d[2]+'" data-h="'+d[3]+'">'+stage(k)+'</div>';animateOv(r)}
   else{
     ovSeen='';
-    const v=r==='scorer'?scorerView():r==='admin'?adminView():r==='overlays'?overlaysView():liveView();
-    app.innerHTML=shell(v,OVL[r]||['scorer','admin','overlays'].indexOf(r)>=0?r:'live');
+    const v=r==='scorer'?scorerView():r==='admin'?adminView():r==='overlays'?overlaysView():r==='tournament'?tournamentView():liveView();
+    app.innerHTML=shell(v,OVL[r]||['scorer','admin','overlays','tournament'].indexOf(r)>=0?r:'live');
   }
   fitAll();
 }
@@ -1041,14 +1366,54 @@ app.addEventListener('click',e=>{
       const f={id:Date.now().toString(36),a:val('sc-a'),b:val('sc-b'),when:val('sc-when'),venue:val('sc-venue'),stage:val('sc-stage'),overs:Math.max(1,Math.min(50,parseInt(val('sc-ov'),10)||20))};
       if(!f.a||!f.b||!f.when){ui.err='Enter both team names and a date and time.';ui.errAt='sch';ui.sc=f;render(true);break}
       ui.err='';ui.sc=null;commit(s=>{s.schedule=(s.schedule||[]).concat([f])});break}
+    case 'tr-teams':{
+      const names=(document.getElementById('tr-teams')||{value:''}).value.split('\n').map(x=>x.trim().replace(/[<>"]/g,'').slice(0,40)).filter(Boolean).filter((x,i,a)=>a.findIndex(y=>y.toLowerCase()===x.toLowerCase())===i);
+      if(names.length<2||names.length>12){ui.err='Enter between 2 and 12 different team names, one per line.';ui.errAt='tr';render(true);break}
+      ui.err='';
+      commit(s=>{const old=(s.tour&&s.tour.teams)||[];s.tour=s.tour||{};s.tour.teams=names.map((n,i)=>{const o=old.find(t=>String(t.name).toLowerCase()===n.toLowerCase());return o?Object.assign(o,{name:n}):{name:n,short:abbr(n),color:TPAL[i%TPAL.length],logo:''}})});break}
+    case 'tr-gen':{const list=genFixtures(S);commit(s=>{s.schedule=(s.schedule||[]).filter(f=>!f.tour||f.ko).concat(list)});break}
+    case 'tr-clear':commit(s=>{s.schedule=(s.schedule||[]).filter(f=>!f.tour||f.ko)});break;
+    case 'fx-res':ui.rf=ui.rf===d.id?'':d.id;render(true);break;
+    case 'fx-res-clear':commit(s=>{const f=(s.schedule||[]).find(x=>x.id===d.id);if(f)delete f.res});break;
+    case 'fx-res-save':{
+      const f=(S.schedule||[]).find(x=>x.id===d.id);if(!f)break;
+      const bl=t=>{t=String(t||'').trim();if(!t)return 0;const p=t.split('.');return Math.max(0,(parseInt(p[0],10)||0)*6+Math.min(5,parseInt((p[1]||'0')[0],10)||0))};
+      const w=val('rs-w'),q=f.overs|0||20,n=x=>Math.max(0,parseInt(val(x),10)||0);
+      const A={n:f.a,r:n('rs-ar'),w:Math.min(10,n('rs-aw')),b:bl(val('rs-ao'))},B={n:f.b,r:n('rs-br'),w:Math.min(10,n('rs-bw')),b:bl(val('rs-bo'))};
+      if(w!=='NR'&&(!A.b||!B.b)){ui.err='Enter the overs faced by both teams (for example 20 or 18.3).';ui.errAt='rs';ui.rf=f.id;render(true);break}
+      let win='',text='Match tied';
+      if(w==='A'){win=f.a;text=f.a+' won'}else if(w==='B'){win=f.b;text=f.b+' won'}else if(w==='NR'){win='NR';text='No result'}
+      commit(s=>{const g=(s.schedule||[]).find(x=>x.id===d.id);if(g)g.res={a:A,b:B,q:q,win:win,text:text,manual:1}});ui.rf='';break}
+    case 'fx-del':commit(s=>{s.schedule=(s.schedule||[]).filter(x=>x.id!==d.id)});break;
+    case 'fx-add':{
+      const a=val('fa-a'),b=val('fa-b'),when=val('fa-when'),pre=val('fa-stage'),f={a:a,b:b,when:when,venue:val('fa-venue'),stage2:val('fa-stage2'),stage:pre,overs:Math.max(1,Math.min(50,parseInt(val('fa-ov'),10)||20))};
+      ui.fa=f;
+      if(!a||!b||a.toLowerCase()===b.toLowerCase()){ui.err='Choose two different teams.';ui.errAt='fa';render(true);break}
+      if(!when){ui.err='Choose the date and time.';ui.errAt='fa';render(true);break}
+      const nm=pre==='Other'?(f.stage2||'Match'):pre,ko=pre!=='League';
+      const nn=(S.schedule||[]).filter(x=>x.tour).length+1;
+      ui.err='';ui.fa=null;
+      commit(s=>{s.schedule=(s.schedule||[]).concat([{id:'m'+Date.now().toString(36),a:a,b:b,when:when,venue:f.venue,stage:ko?nm:'Match '+nn+' · '+nm,overs:f.overs,tour:1,ko:ko?1:0}])});break}
+    case 'fx-sf':{
+      const r=standings(S);if(r.length<4)break;
+      const fx=(S.schedule||[]).filter(x=>x.tour),last=fx.map(x=>String(x.when).slice(0,10)).sort().pop()||'',base=last?new Date(+last.slice(0,4),+last.slice(5,7)-1,+last.slice(8,10)+1):new Date(Date.now()+864e5),z=n=>String(n).padStart(2,'0'),ds=base.getFullYear()+'-'+z(base.getMonth()+1)+'-'+z(base.getDate()),P=TP(S);
+      const mk=(i,a,b,t)=>({id:'sf'+i+Date.now().toString(36).slice(-3),a:a,b:b,when:ds+'T'+t,venue:P.venue||S.event.venue,stage:'Semi-final '+i,overs:P.overs|0||20,tour:1,ko:1});
+      commit(s=>{s.schedule=(s.schedule||[]).filter(x=>!(x.ko&&/^Semi-final/.test(x.stage))).concat([mk(1,r[0].t.name,r[3].t.name,'10:00'),mk(2,r[1].t.name,r[2].t.name,'14:30')])});break}
+    case 'fx-final':{
+      const sf=(S.schedule||[]).filter(x=>x.tour&&x.ko&&/^Semi-final/.test(x.stage)&&x.res&&x.res.win&&x.res.win!=='NR');
+      let a,b;
+      if(sf.length>=2){a=sf[0].res.win;b=sf[1].res.win}else{const r=standings(S);if(r.length<2)break;a=r[0].t.name;b=r[1].t.name}
+      const fx=(S.schedule||[]).filter(x=>x.tour),last=fx.map(x=>String(x.when).slice(0,10)).sort().pop()||'',base=last?new Date(+last.slice(0,4),+last.slice(5,7)-1,+last.slice(8,10)+1):new Date(Date.now()+864e5),z=n=>String(n).padStart(2,'0'),ds=base.getFullYear()+'-'+z(base.getMonth()+1)+'-'+z(base.getDate()),P=TP(S);
+      commit(s=>{s.schedule=(s.schedule||[]).filter(x=>!(x.ko&&x.stage==='Final')).concat([{id:'fin'+Date.now().toString(36).slice(-3),a:a,b:b,when:ds+'T15:00',venue:P.venue||S.event.venue,stage:'Final',overs:P.overs|0||20,tour:1,ko:1}])});break}
     case 'sch-del':commit(s=>{s.schedule=(s.schedule||[]).filter(x=>x.id!==d.id)});break;
     case 'sch-use':{
       const f=(S.schedule||[]).find(x=>x.id===d.id);if(!f)break;
       undo.length=0;
       commit(s=>{
         [f.a,f.b].forEach((n,i)=>{const T=s.teams[i];if(T.name.toLowerCase()!==n.toLowerCase()){T.name=n;T.short=abbr(n);T.players=[];T.logo=''}});
-        s.event.stage=f.stage||s.event.stage;s.event.venue=f.venue||s.event.venue;s.match.overs=f.overs|0||20;
-        s.inn=[mkInn(0)];s.cur=0;s.status='live';s.target=0;s.result='';applyToss(s,0,'bat');
+        [f.a,f.b].forEach((n,i)=>{const tt=((s.tour&&s.tour.teams)||[]).find(x=>x.name.toLowerCase()===n.toLowerCase());if(tt){const T=s.teams[i];T.color=tt.color||T.color;T.logo=tt.logo||'';T.short=tt.short||T.short}});
+        s.event.stage=f.stage||s.event.stage;s.event.venue=f.venue||s.event.venue;s.match.overs=f.overs|0||20;s.match.fx=f.id;
+        s.inn=[mkInn(0)];s.cur=0;s.status='live';s.target=0;s.result='';applyToss(s,0,'bat');s.match.tossAnn=false;s.match.start=f.when||'';
       });
       location.hash='scorer';break}
     case 'fb-save':{let v=(document.getElementById('fb-url')||{}).value||'';v=fbClean(v);if(!v){ui.err='Enter your Firebase database URL (https://…firebaseio.com or …firebasedatabase.app)';render(true);break}try{localStorage.setItem('bb-fb',v)}catch(x){}location.href=location.pathname+'?fb='+encodeURIComponent(v)+location.hash;break}
