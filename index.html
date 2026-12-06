@@ -322,7 +322,7 @@ textarea{resize:vertical;min-height:210px;line-height:1.5}
 @keyframes st-swl{from{transform:translateX(90px) scale(.82);opacity:0}to{transform:none;opacity:1}}
 @keyframes st-swr{from{transform:translateX(-90px) scale(.82);opacity:0}to{transform:none;opacity:1}}
 .tbl{width:100%;border-collapse:collapse;font:600 15px var(--fb)}.tbl th,.tbl td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}.tbl th{font:700 12px var(--fb);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.tbl .l{text-align:left}.tbl tr.qual td{background:rgba(140,235,170,.22)}.tbl tr.qual td:first-child{box-shadow:inset 3px 0 var(--good)}.tdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-.mc.tb{grid-template-rows:70px 1fr 52px}.mc.fo{grid-template-rows:70px 1fr 52px}
+.mc.tb{grid-template-rows:70px 1fr 52px}.mc.fo{grid-template-rows:70px 1fr 52px}.mc.fo.nw{grid-template-rows:70px 210px 1fr 52px}
 .tb-sp{justify-self:end;height:60px;display:flex;align-items:center}.tb-sp img{max-height:100%;max-width:240px}
 .tb-card{border-radius:26px;background:rgba(10,16,13,.74);border:1px solid var(--ov-line);padding:14px 26px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
 .tb-h,.tb-r{display:grid;grid-template-columns:70px 76px 1fr repeat(5,104px) 130px 170px;align-items:center}
@@ -339,6 +339,10 @@ textarea{resize:vertical;min-height:210px;line-height:1.5}
 .fo-c{text-align:center;display:flex;flex-direction:column;align-items:center;font:700 22px var(--fd);color:var(--ov-muted);gap:2px}.fo-c em{font:900 34px var(--fd);font-style:normal;color:#f1b84b}.fo-c .tm2{color:#fff;font-size:28px}.fo-c .sc{font:800 36px var(--fd);color:#fff}
 .fo-m.res{grid-template-columns:1fr 270px 1fr}.fo-m.res .fo-t b{font-size:26px}
 .fo-m.res .fo-c{flex-direction:row;justify-content:center;gap:12px;margin-top:-14px}.fo-m.res .fo-c .sc{font-size:32px}.fo-m.res .fo-c em{font-size:28px}
+.fo-now{border-radius:26px;background:linear-gradient(90deg,color-mix(in srgb,var(--ca) 45%,#0b100d),color-mix(in srgb,var(--cb) 45%,#0b100d));border:1px solid var(--ov-line);padding:14px 28px 18px;display:flex;flex-direction:column;gap:6px}
+.fo-nt{display:flex;align-items:center;gap:12px;font:800 24px var(--fd);letter-spacing:.26em;color:#fff}.fo-nt i{width:16px;height:16px;border-radius:50%;background:#ff4b3a;box-shadow:0 0 0 6px rgba(255,75,58,.3)}
+.fo-nm{display:grid;grid-template-columns:1fr 360px 1fr;align-items:center;gap:12px}.fo-nm .fo-t b{font-size:38px}.fo-ns{display:block;font:800 56px/1 var(--fd);color:#fff}.fo-ns small{font-size:26px;color:var(--ov-muted)}
+.fo-nc{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.fo-nc em{font:900 34px var(--fd);font-style:normal;color:#f1b84b}.fo-nc span{font:700 24px var(--fd);color:#fff;letter-spacing:.04em;text-transform:uppercase}
 .fo-r{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 20px var(--fd);letter-spacing:.06em;color:#8fc4ff;text-transform:uppercase}
 .tc{gap:26px;padding:56px 52px}
 .tc-top{display:flex;align-items:center;gap:22px}.tc-top b{display:block;font:800 46px/1 var(--fd);letter-spacing:.04em;text-transform:uppercase}.tc-top span{display:block;margin-top:6px;font:700 28px var(--fd);letter-spacing:.3em;color:#f1b84b}.tc-sp{margin-left:auto;height:70px}.tc-sp img{max-height:100%;max-width:220px}
@@ -445,6 +449,13 @@ function applyDismissal(S,w){
   if(inn.wkts>=10){finishInnings(S);return true}
   if(w.newBatter){const ni=findOrAdd(inn.batters,w.newBatter,mkBat);inn.batters[ni].rh=false;if(sl==='non')inn.non=ni;else inn.striker=ni}
   else{if(sl==='non')inn.non=-1;else inn.striker=-1}
+  return true;
+}
+function fixInnings(S,i,v){
+  const inn=S.inn[i];if(!inn||!inn.done||inn.fixed)return false;
+  inn.runs=Math.max(0,v.runs|0);inn.wkts=Math.max(0,Math.min(10,v.wkts|0));inn.balls=Math.max(0,Math.min(S.match.overs*6,v.balls|0));inn.fixed=1;
+  if(i===0)S.target=inn.runs+1;
+  if(S.status==='complete'){S.result=resultText(S);recordFx(S)}
   return true;
 }
 function finishInnings(S){
@@ -997,10 +1008,15 @@ function teamNames(){
   Object.keys(lib).forEach(id=>lib[id].m.teams.forEach(t=>add(t.name)));return n;
 }
 function matchesCard(){
-  const L=matchList();
+  const L=matchList(),top=L.filter(e=>e.id===curId||e.st==='live'||e.st==='brk');
+  return '<div class="card stack"><div class="row" style="justify-content:space-between"><h2>Scoring now</h2><span class="small muted">Each match keeps its own score and squads. Open another match from the list at the bottom of this page; other scorers can score other matches at the same time.</span></div>'+
+   '<div class="mxl">'+(top.length?top.map(e=>mxRow(e,true)).join(''):'<div class="small muted">No match is being scored.</div>')+'</div></div>';
+}
+function otherMatchesCard(){
+  const L=matchList(),up=L.filter(e=>e.id!==curId&&(e.st==='idle'||e.st==='ready')),past=L.filter(e=>e.id!==curId&&e.st==='done');
   const dl='<datalist id="dl-tt">'+teamNames().map(t=>'<option value="'+esc(t)+'">').join('')+'</datalist>';
-  return '<div class="card stack"><div class="row" style="justify-content:space-between"><h2>Matches</h2><span class="small muted">Each match keeps its own score and squads. Switch any time; other scorers can score other matches at the same time.</span></div>'+
-   '<div class="mxl">'+(L.length?L.map(e=>mxRow(e,true)).join(''):'<div class="small muted">No matches yet. Add a schedule or create one below.</div>')+'</div>'+
+  const sec=(t,l)=>l.length?'<div class="stack" style="gap:8px"><h3>'+t+'</h3><div class="mxl">'+l.map(e=>mxRow(e,true)).join('')+'</div></div>':'';
+  return '<div class="card stack"><h2>Upcoming and past matches</h2>'+(up.length||past.length?'':'<div class="small muted">Nothing upcoming or finished yet.</div>')+sec('Upcoming',up)+sec('Past results',past)+
    '<details><summary style="cursor:pointer;font-weight:600">Create a new match</summary>'+dl+'<div class="fields" style="margin-top:12px"><label>Team A<input id="nm-a" list="dl-tt" placeholder="Team name"></label><label>Team B<input id="nm-b" list="dl-tt" placeholder="Team name"></label><label>Overs<input id="nm-ov" type="number" min="1" max="50" value="'+(S.tour&&S.tour.overs|0||20)+'"></label><label>Stage or match name<input id="nm-st" placeholder="Match 15"></label></div>'+
    (ui.err&&ui.errAt==='nm'?'<div class="err">'+esc(ui.err)+'</div>':'')+'<div style="margin-top:12px"><button class="btn pri" data-act="m-new">Create and score</button></div></details></div>';
 }
@@ -1008,12 +1024,20 @@ function boardCard(){
   const L=matchList().filter(e=>e.s||(e.f&&e.f.res));if(L.length<2)return '';
   return '<div class="card stack" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2>All matches</h2>'+(pref&&pref!==S.onAir?'<button class="btn" data-act="m-follow">Follow the on-air match</button>':'')+'</div><div class="mxl">'+L.map(e=>mxRow(e,false)).join('')+'</div></div>';
 }
-function scorerView(){return '<div class="stack">'+matchesCard()+scorerInner()+'</div>'}
+function scorerView(){return '<div class="stack">'+matchesCard()+scorerInner()+otherMatchesCard()+'</div>'}
+function fixCard(i){
+  const inn=S.inn[i];if(!inn||!inn.done||inn.fixed)return '';
+  const T=S.teams[inn.bat];
+  return '<div class="card stack"><h3>Check the '+esc(T.name)+' score</h3><div class="small muted">You get one chance to correct the final total of this innings. Batter and bowler lines stay as scored.</div>'+
+   '<div class="fields"><label>Runs<input id="fx-r'+i+'" type="number" min="0" value="'+inn.runs+'"></label><label>Wickets<input id="fx-w'+i+'" type="number" min="0" max="10" value="'+inn.wkts+'"></label><label>Overs (e.g. 18.3)<input id="fx-o'+i+'" value="'+ov(inn.balls)+'"></label></div>'+
+   (ui.err&&ui.errAt==='fx'+i?'<div class="err">'+esc(ui.err)+'</div>':'')+
+   '<div><button class="btn" data-act="inn-fix" data-id="'+i+'">Update score (one time only)</button></div></div>';
+}
 function scorerInner(){
   const o=V(S),inn=o.inn;
-  if(S.status==='complete')return '<div class="card stack"><h2>Match complete</h2><div class="status">'+esc(S.result)+'</div><div class="row"><button class="btn" data-act="undo">Undo last ball</button><span class="small muted">Pick another match above to keep scoring.</span></div></div>';
+  if(S.status==='complete')return '<div class="card stack"><h2>Match complete</h2><div class="status">'+esc(S.result)+'</div><div class="row"><button class="btn" data-act="undo">Undo last ball</button><span class="small muted">Pick another match below to keep scoring.</span></div></div>'+fixCard(0)+fixCard(1);
   if(S.status==='break'){
-    const a=S.inn[0];return '<div class="stack"><div class="card"><h3>Innings break</h3><div class="status">'+esc(S.teams[a.bat].name)+' '+a.runs+'/'+a.wkts+' · target '+S.target+'</div></div>'+
+    const a=S.inn[0];return '<div class="stack"><div class="card"><h3>Innings break</h3><div class="status">'+esc(S.teams[a.bat].name)+' '+a.runs+'/'+a.wkts+' · target '+S.target+'</div></div>'+fixCard(0)+
       creaseForm(o,1,1,1,'start2','Start second innings','Start innings',S.teams[1-a.bat],S.teams[a.bat])+'</div>';
   }
   const bat=S.teams[inn.bat],bowl=S.teams[1-inn.bat];
@@ -1308,9 +1332,9 @@ const fmtNrr=v=>(v>0?'+':'')+v.toFixed(3);
 const fmtSc=u=>u.r+'/'+u.w+' ('+ov(u.b)+')';
 function standTable(S){
   const rows=standings(S);if(!rows.length)return '<div class="small muted">No teams yet. Add teams in the setup below.</div>';
-  const q=TP(S).q|0;
+  const pl=rows.some(r=>r.p>0),q=pl?TP(S).q|0:0;
   return '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th class="l">Team</th><th>P</th><th>W</th><th>L</th><th>T</th><th>NR</th><th>Pts</th><th>NRR</th></tr></thead><tbody>'+
-   rows.map((r,i)=>'<tr'+(q&&i<q?' class="qual"':'')+'><td>'+(i+1)+'</td><td class="l"><span class="tdot" style="background:'+esc(r.t.color)+'"></span>'+esc(r.t.name)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.l+'</td><td>'+r.tie+'</td><td>'+r.nr+'</td><td><b>'+r.pts+'</b></td><td>'+fmtNrr(r.nrr)+'</td></tr>').join('')+'</tbody></table></div>';
+   rows.map((r,i)=>'<tr'+(q&&i<q?' class="qual"':'')+'><td>'+(pl?i+1:'')+'</td><td class="l"><span class="tdot" style="background:'+esc(r.t.color)+'"></span>'+esc(r.t.name)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.l+'</td><td>'+r.tie+'</td><td>'+r.nr+'</td><td><b>'+r.pts+'</b></td><td>'+fmtNrr(r.nrr)+'</td></tr>').join('')+'</tbody></table></div>';
 }
 function tourFixRow(f,admin){
   const rf=ui.rf===f.id,A=tourTeam(S,f.a),B=tourTeam(S,f.b);
@@ -1382,33 +1406,36 @@ function tournamentView(){
 }
 /* overlays */
 function ovTable(o){
-  const S=o.S,rows=standings(S),n=Math.max(rows.length,1),rh=Math.min(110,Math.floor(700/n)),q=TP(S).q|0,sp=spImg(S);
-  const body=rows.length?rows.map((r,i)=>'<div class="tb-r'+(q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+';height:'+rh+'px"><span class="po">'+(i+1)+'</span>'+lg(r.t,Math.min(72,rh-12))+'<b>'+esc(r.t.name)+'</b><span>'+r.p+'</span><span>'+r.w+'</span><span>'+r.l+'</span><span>'+r.tie+'</span><span>'+r.nr+'</span><span class="pt">'+r.pts+'</span><span class="nr">'+fmtNrr(r.nrr)+'</span></div>').join(''):'<div class="mc-none" style="padding:60px;text-align:center;font-size:40px">Teams will appear here once the tournament is set up</div>';
+  const S=o.S,rows=standings(S),pl=rows.some(r=>r.p>0),n=Math.max(rows.length,1),rh=Math.min(110,Math.floor(700/n)),q=TP(S).q|0,sp=spImg(S);
+  const body=rows.length?rows.map((r,i)=>'<div class="tb-r'+(pl&&q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+';height:'+rh+'px"><span class="po">'+(pl?i+1:'')+'</span>'+lg(r.t,Math.min(72,rh-12))+'<b>'+esc(r.t.name)+'</b><span>'+r.p+'</span><span>'+r.w+'</span><span>'+r.l+'</span><span>'+r.tie+'</span><span>'+r.nr+'</span><span class="pt">'+r.pts+'</span><span class="nr">'+fmtNrr(r.nrr)+'</span></div>').join(''):'<div class="mc-none" style="padding:60px;text-align:center;font-size:40px">Teams will appear here once the tournament is set up</div>';
   return '<div class="mc tb"><div class="mc-top"><div class="mc-ev">'+evLogo(S,64)+'<div><b>'+esc(TP(S).name||S.event.name)+'</b><span>'+esc(S.event.venue)+'</span></div></div><div class="mc-vs"><strong style="margin:0">POINTS TABLE</strong></div><div class="tb-sp">'+(sp||'')+'</div></div>'+
    '<div class="tb-card"><div class="tb-h"><span class="po">#</span><span></span><b>TEAM</b><span>P</span><span>W</span><span>L</span><span>T</span><span>NR</span><span>PTS</span><span class="nr">NRR</span></div>'+body+'</div>'+
-   '<div class="mc-ft"><span class="tag">STANDINGS</span><span>'+(q?'Top '+q+' highlighted':'')+'</span><span class="d">Win '+(TP(S).win|0)+' · Tie '+(TP(S).tie|0)+' · No result '+(TP(S).nr|0)+'</span></div></div>';
+   '<div class="mc-ft"><span class="tag">STANDINGS</span><span>'+(pl&&q?'Top '+q+' highlighted':(pl?'':'Positions appear after the first match'))+'</span><span class="d">Win '+(TP(S).win|0)+' · Tie '+(TP(S).tie|0)+' · No result '+(TP(S).nr|0)+'</span></div></div>';
 }
 
 function ovTableCard(o,tall){
-  const S=o.S,rows=standings(S),n=Math.max(rows.length,1),rh=Math.min(tall?112:84,Math.floor((tall?1380:740)/n)),q=TP(S).q|0,sp=spImg(S);
-  const body=rows.length?rows.map((r,i)=>'<div class="tc-r'+(q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+';height:'+rh+'px"><span class="po">'+(i+1)+'</span>'+lg(r.t,Math.min(64,rh-12))+'<b>'+esc(r.t.name)+'</b><span>'+r.p+'</span><span>'+r.w+'</span><span>'+r.l+'</span><span class="pt">'+r.pts+'</span><span class="nr">'+fmtNrr(r.nrr)+'</span></div>').join(''):'<div class="mc-none" style="padding:40px;text-align:center;font-size:34px">Set up the tournament to see the table</div>';
+  const S=o.S,rows=standings(S),pl=rows.some(r=>r.p>0),n=Math.max(rows.length,1),rh=Math.min(tall?112:84,Math.floor((tall?1380:740)/n)),q=TP(S).q|0,sp=spImg(S);
+  const body=rows.length?rows.map((r,i)=>'<div class="tc-r'+(pl&&q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+';height:'+rh+'px"><span class="po">'+(pl?i+1:'')+'</span>'+lg(r.t,Math.min(64,rh-12))+'<b>'+esc(r.t.name)+'</b><span>'+r.p+'</span><span>'+r.w+'</span><span>'+r.l+'</span><span class="pt">'+r.pts+'</span><span class="nr">'+fmtNrr(r.nrr)+'</span></div>').join(''):'<div class="mc-none" style="padding:40px;text-align:center;font-size:34px">Set up the tournament to see the table</div>';
   return '<div class="stk tc"><div class="tc-top">'+evLogo(S,tall?90:76)+'<div><b>'+esc(TP(S).name||S.event.name)+'</b><span>POINTS TABLE</span></div>'+(sp?'<div class="tc-sp">'+sp+'</div>':'')+'</div>'+
    '<div class="tc-card"><div class="tc-h"><span>#</span><span></span><b>TEAM</b><span>P</span><span>W</span><span>L</span><span>PTS</span><span>NRR</span></div>'+body+'</div></div>';
 }
 function ovTableStrip(o){
-  const S=o.S,rows=standings(S).slice(0,8),q=TP(S).q|0;
+  const S=o.S,rows=standings(S).slice(0,8),pl=rows.some(r=>r.p>0),q=TP(S).q|0;
   if(!rows.length)return '';
   return '<div class="ts"><div class="ts-l"><small>'+esc(TP(S).name||S.event.name)+'</small><b>POINTS TABLE</b></div><div class="ts-g" style="grid-template-columns:repeat('+rows.length+',1fr)">'+
-   rows.map((r,i)=>'<div class="ts-c'+(q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+'"><span class="po">'+(i+1)+'</span>'+lg(r.t,64)+'<div class="ts-n"><b>'+esc(r.t.short||abbr(r.t.name))+'</b><small>'+r.p+'P · '+r.w+'W</small></div><span class="pt">'+r.pts+'</span></div>').join('')+'</div></div>';
+   rows.map((r,i)=>'<div class="ts-c'+(pl&&q&&i<q?' q':'')+'" style="--tc:'+esc(r.t.color)+'"><span class="po">'+(pl?i+1:'')+'</span>'+lg(r.t,64)+'<div class="ts-n"><b>'+esc(r.t.short||abbr(r.t.name))+'</b><small>'+r.p+'P · '+r.w+'W</small></div><span class="pt">'+r.pts+'</span></div>').join('')+'</div></div>';
 }
 function ovFixtures(o){
-  const S=o.S,all=(S.schedule||[]).filter(f=>f.tour&&true),up=all.filter(f=>!f.res).sort((a,b)=>String(a.when).localeCompare(String(b.when))).slice(0,5),dn=all.filter(f=>f.res).sort((a,b)=>String(b.when).localeCompare(String(a.when))).slice(0,5);
+  const S=o.S,live=S.status!=='complete'&&S.inn[0]&&(S.inn[0].balls>0||S.cur>0||S.status==='break'),N=live?3:5;
+  const all=(S.schedule||[]).filter(f=>f.tour&&true),up=all.filter(f=>!f.res&&!(live&&f.id===S.match.fx)).sort((a,b)=>String(a.when).localeCompare(String(b.when))).slice(0,N),dn=all.filter(f=>f.res).sort((a,b)=>String(b.when).localeCompare(String(a.when))).slice(0,N);
+  const nowSide=(i,r)=>{const T=S.teams[i],L=S.inn.find(x=>x.bat===i);return '<div class="fo-t'+(r?' r':'')+'">'+lg(T,92)+'<div><b>'+esc(T.name)+'</b><span class="fo-ns">'+(L?L.runs+'/'+L.wkts+' <small>('+ov(L.balls)+')</small>':'Yet to bat')+'</span></div></div>'};
+  const V0=V(S),nowH=live?'<div class="fo-now"><div class="fo-nt"><i></i>NOW PLAYING</div><div class="fo-nm">'+nowSide(0,0)+'<div class="fo-nc"><em>VS</em><span>'+esc(V0.status)+'</span></div>'+nowSide(1,1)+'</div></div>':'';
   const side=(x,r)=>'<div class="fo-t'+(r?' r':'')+'">'+lg(tourTeam(S,x),70)+'<b>'+esc(x)+'</b></div>';
   const upH=up.length?up.map(f=>{let d,t;try{const dt=new Date(f.when);d=dt.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});t=dt.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch(e){d=f.when;t=''}return '<div class="fo-m">'+side(f.a,0)+'<div class="fo-c"><em>VS</em><span>'+esc(d)+'</span><span class="tm2">'+esc(t)+'</span></div>'+side(f.b,1)+'</div>'}).join(''):'<div class="mc-none">No upcoming matches</div>';
   const dnH=dn.length?dn.map(f=>'<div class="fo-m res">'+side(f.res.a.n,0)+'<div class="fo-c"><span class="sc">'+f.res.a.r+'/'+f.res.a.w+'</span><em>-</em><span class="sc">'+f.res.b.r+'/'+f.res.b.w+'</span></div>'+side(f.res.b.n,1)+'<div class="fo-r">'+esc(f.res.win==='NR'?'No result':(f.res.text||(f.res.win?f.res.win+' won':'Match tied')))+'</div></div>').join(''):'<div class="mc-none">No results yet</div>';
   const sp=spImg(S);
-  return '<div class="mc fo"><div class="mc-top"><div class="mc-ev">'+evLogo(S,64)+'<div><b>'+esc(TP(S).name||S.event.name)+'</b><span>'+esc(S.event.venue)+'</span></div></div><div class="mc-vs"><strong style="margin:0">FIXTURES &amp; RESULTS</strong></div><div class="tb-sp">'+(sp||'')+'</div></div>'+
-   '<div class="fo-grid"><div class="fo-col"><h4>Upcoming</h4>'+upH+'</div><div class="fo-col"><h4>Latest results</h4>'+dnH+'</div></div>'+
+  return '<div class="mc fo'+(live?' nw':'')+'"><div class="mc-top"><div class="mc-ev">'+evLogo(S,64)+'<div><b>'+esc(TP(S).name||S.event.name)+'</b><span>'+esc(S.event.venue)+'</span></div></div><div class="mc-vs"><strong style="margin:0">FIXTURES &amp; RESULTS</strong></div><div class="tb-sp">'+(sp||'')+'</div></div>'+
+   nowH+'<div class="fo-grid"><div class="fo-col"><h4>Upcoming</h4>'+upH+'</div><div class="fo-col"><h4>Latest results</h4>'+dnH+'</div></div>'+
    '<div class="mc-ft"><span class="tag">SCHEDULE</span><span>'+esc(S.event.name)+'</span><span class="d">'+esc(S.event.venue)+'</span></div></div>';
 }
 function ovCentreDone(o){
@@ -1729,6 +1756,11 @@ app.addEventListener('click',e=>{
       commit(s=>{s.schedule=(s.schedule||[]).filter(x=>!(x.ko&&x.stage==='Final')).concat([{id:'fin'+Date.now().toString(36).slice(-3),a:a,b:b,when:ds+'T15:00',venue:P.venue||S.event.venue,stage:'Final',overs:P.overs|0||20,tour:1,ko:1}])});break}
     case 'sch-del':commit(s=>{s.schedule=(s.schedule||[]).filter(x=>x.id!==d.id)});break;
     case 'sch-use':case 'm-open':openMatch(d.id,true);break;
+    case 'inn-fix':{
+      const i=d.id==='1'?1:0,bl=t=>{t=String(t||'').trim();const q=t.split('.');return Math.max(0,(parseInt(q[0],10)||0)*6+Math.min(5,parseInt((q[1]||'0')[0],10)||0))};
+      const v={runs:parseInt(val('fx-r'+i),10)||0,wkts:parseInt(val('fx-w'+i),10)||0,balls:bl(val('fx-o'+i))};
+      if(v.balls>S.match.overs*6){ui.err='Overs cannot be more than '+S.match.overs+'.';ui.errAt='fx'+i;render(true);break}
+      ui.err='';commit(x=>fixInnings(x,i,v),true);break}
     case 'm-view':openMatch(d.id,false);break;
     case 'm-air':commit(s=>{s.onAir=d.id});break;
     case 'm-follow':pref='';try{localStorage.removeItem(TK)}catch(x){}ensureTarget();render(true);break;
